@@ -21,7 +21,7 @@ IN_PATH = ""
 OUT_PATH = ""
 
 # POST_PATH = pathlib.Path("posts/your_posts_1.json")  # old version of facebook data
-POST_PATH = pathlib.Path("your_activity_across_facebook/posts/your_posts__check_ins__photos_and_videos_1.json")
+POST_PATH = pathlib.Path("your_facebook_activity/posts/your_posts__check_ins__photos_and_videos_1.json")
 
 SESSION = CachedSession()
 
@@ -40,12 +40,24 @@ def _slugify(text):
 
 def _valid(post):
     if "title" in post:
-        # skip facebook posts with messsages to other peoples "Chronik"
+        # skip facebook posts with messages to other peoples "Chronik"
         if "Chronik" in post["title"]:
             return False
-        # skip facebook posts showing that the author is is "Sicherheit"
+        # skip facebook posts showing that the author is in "Sicherheit"
         if "Sicherheit" in post["title"]:
             return False
+        # skip facebook posts with messages to other peoples "Profil"
+        if "Profil" in post["title"]:
+            return False
+    # check if post is actually a post
+    if "data" in post:
+        is_post = False
+        for element in post["data"]:
+            if "post" in element:
+                is_post = True
+        if not is_post:
+            return False
+
     return True
 
 
@@ -61,22 +73,23 @@ def _extract_content(post):
         for element in post["data"]:
             if "post" in element:
                 content = element["post"]
-    return content
+    return content if content else ""
 
 
 def _create_title(content):
     # generate a title from the content
     title = ""
-    tokens = [token for token in content.split() if "http" not in token]
-    len_tokens = len(tokens)
-    if len_tokens > 0:
-        if len_tokens > 3:
-            title = " ".join(tokens[:5]) + " ..."
-        else:
-            title = " ".join(tokens[:len_tokens]) + " ..."
-        # Put title in single quotes to prevent YAML issues in Hugo
-        title = title.replace("'", "")
-        title = "'" + title + "'"
+    if content:
+        tokens = [token for token in content.split() if "http" not in token]
+        len_tokens = len(tokens)
+        if len_tokens > 0:
+            if len_tokens > 3:
+                title = " ".join(tokens[:5]) + " ..."
+            else:
+                title = " ".join(tokens[:len_tokens]) + " ..."
+            # Put title in single quotes to prevent YAML issues in Hugo
+            title = title.replace("'", "")
+            title = "'" + title + "'"
 
     return title
 
@@ -192,7 +205,7 @@ def _process_post(post, index):
             if not title:
                 title = _create_title(preview.force_title)
 
-        except (requests.exceptions.RequestException, linkpreview.exceptions.LinkPreviewException, AttributeError) as err:
+        except (requests.exceptions.RequestException, linkpreview.exceptions.LinkPreviewException) as err:
             print(f"Post number {index}", url)
             print(f"Post number {index}", err)
             if not title:

@@ -27,7 +27,7 @@ First you need to download all your data from facebook. Follow the description f
 - media quality: high
 
 It can take several days until facebook will notify you via email, 
-that your file is ready to download.
+that your file is ready to download. If you don't want to wait that long you can also reduce the time range e.g. to the last year. 
 
 Then after cloning this repository you must first install the necessary dependencies and activate the virtual python environment
 
@@ -69,7 +69,7 @@ See all option here
 - use html_sessions (javascript rendering) for problematic urls
 - caching url requests and link previews
 - replace dead links with a link to the webarchive 
-- automatically tag the content (see e.g <https://github.com/jaketae/auto-tagger>)
+- ~~automatically tag the content (see e.g <https://github.com/jaketae/auto-tagger>)~~
 - download media of the post
 - ~~download the preview image, so it can be used as cover image for the post~~
 

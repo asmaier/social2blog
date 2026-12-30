@@ -2,13 +2,14 @@
 title: $title
 subtitle: ''
 summary: ''
-authors: ["admin"]
+authors:
+- admin  
 date: $date
 lastmod: $datetime
 categories:
 - facebook
 tags: []
-featured: no
+featured: false
 image:
   placement: 1
   caption: ''

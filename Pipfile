@@ -4,7 +4,7 @@ verify_ssl = true
 name = "pypi"
 
 [packages]
-linkpreview = "<0.8.2"
+linkpreview = "*"
 requests = "*"
 requests-cache = "<1.0.0"
 pytest = "*"

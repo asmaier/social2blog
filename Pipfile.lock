@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "ea2fd37c7180e764dbb029fd4408482ab629609ff1eef83eb4db0bb5b332dafc"
+            "sha256": "3a0ab3bb0e6a142a092162f58b585b36cf1fda1b24e929b3babcd0ae9be665fb"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -33,17 +33,18 @@
         },
         "beautifulsoup4": {
             "hashes": [
-                "sha256:492bbc69dca35d12daac71c4db1bfff0c876c00ef4a2ffacce226d4638eb72da",
-                "sha256:bd2520ca0d9d7d12694a53d44ac482d181b4ec1888909b035a3dbf40d0f57d4a"
+                "sha256:74e3d1928edc070d21748185c46e3fb33490f22f52a3addee9aee0f4f7781051",
+                "sha256:b80878c9f40111313e55da8ba20bdba06d8fa3969fc68304167741bbf9e082ed"
             ],
             "markers": "python_full_version >= '3.6.0'",
-            "version": "==4.12.2"
+            "version": "==4.12.3"
         },
         "bs4": {
             "hashes": [
-                "sha256:36ecea1fd7cc5c0c6e4a1ff075df26d50da647b75376626cc186e2212886dd3a"
+                "sha256:a48685c58f50fe127722417bae83fe6badf500d54b55f7e39ffe43b798653925",
+                "sha256:abf8742c0805ef7f662dce4b51cca104cffe52b835238afc169142ab9b3fbccc"
             ],
-            "version": "==0.0.1"
+            "version": "==0.0.2"
         },
         "cattrs": {
             "hashes": [
@@ -222,11 +223,11 @@
         },
         "linkpreview": {
             "hashes": [
-                "sha256:778a60c3a22713e4b4e12c5272d87b3c9a82aaa316d98b93bd5941cacab28e24",
-                "sha256:e16907d3f0f17a634998465397a22d31e2eecf9647bd781575a8016fc2876cb7"
+                "sha256:386b248521f61179570047cc7dda7599398d0b9a66511672d4131b3c73ea56f2",
+                "sha256:fe9566534703f57a09ceec6626f54bdda124e1e1dcf69356908dcc28c2db2e90"
             ],
             "index": "pypi",
-            "version": "==0.8.1"
+            "version": "==0.8.3"
         },
         "lxml": {
             "hashes": [
